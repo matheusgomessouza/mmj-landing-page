@@ -66,13 +66,17 @@ export default function Footer() {
               Legal
             </h3>
             <ul className="mt-4 space-y-4">
-              {['Privacy', 'Terms', 'Cookie Policy', 'GDPR'].map((item) => (
-                <li key={item}>
+              {[
+                ['Privacy Policy', 'https://mmjourney.vercel.app/privacy'],
+                ['Terms of Use', 'https://mmjourney.vercel.app/terms'],
+                ['Refund Policy', 'https://mmjourney.vercel.app/refund'],
+              ].map(([label, href]) => (
+                <li key={href}>
                   <Link
-                    href="#"
+                    href={href}
                     className="text-base text-white hover:text-emerald-300"
                   >
-                    {item}
+                    {label}
                   </Link>
                 </li>
               ))}
