@@ -68,9 +68,9 @@ const ptBR = {
     featuresAI: 'Insights de IA',
     featuresAIBody:
       'Receba recomendações inteligentes com base nos seus padrões e hábitos de gasto.',
-    featuresSecurity: 'Segurança de nível bancário',
+    featuresSecurity: 'Privacidade primeiro',
     featuresSecurityBody:
-      'Criptografia de 256 bits e autenticação em múltiplos fatores mantêm seus dados financeiros protegidos.',
+      'Resumos financeiros só são enviados para análise com seu consentimento explícito.',
     statsKicker: 'Confiado por milhares de pessoas',
     statsTitle: 'Nossos usuários amam o My Money Journey',
     statsPending: 'TBD',
@@ -185,9 +185,9 @@ const en: MessageTree<typeof ptBR> = {
     featuresAI: 'AI Insights',
     featuresAIBody:
       'Get smart recommendations based on your spending patterns and financial habits.',
-    featuresSecurity: 'Bank-Level Security',
+    featuresSecurity: 'Privacy first',
     featuresSecurityBody:
-      '256-bit encryption and multi-factor authentication keep your financial data safe.',
+      'Financial summaries are only sent for analysis with your explicit consent.',
     statsKicker: 'Trusted by thousands',
     statsTitle: 'Our users love My Money Journey',
     statsPending: 'TBD',

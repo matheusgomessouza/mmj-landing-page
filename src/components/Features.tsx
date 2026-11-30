@@ -20,7 +20,7 @@ export default function Features() {
       body: t('landing.featuresAIBody'),
     },
     {
-      icon: 'fas fa-shield-alt',
+      icon: 'fas fa-lock',
       title: t('landing.featuresSecurity'),
       body: t('landing.featuresSecurityBody'),
     },

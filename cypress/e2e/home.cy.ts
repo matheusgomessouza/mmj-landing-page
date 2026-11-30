@@ -1,6 +1,8 @@
 describe('Landing Page', () => {
   beforeEach(() => {
     cy.visit('/')
+    // Aguarda a hidratação dos providers antes de interagir com os controles.
+    cy.wait(500)
   })
 
   it('loads successfully in PT-BR', () => {
@@ -13,6 +15,7 @@ describe('Landing Page', () => {
   it('displays key sections', () => {
     cy.contains('Liberdade financeira')
     cy.contains('Funcionalidades')
+    cy.contains('Privacidade primeiro')
     cy.contains('Confiado por milhares de pessoas')
     cy.contains('Depoimentos')
   })

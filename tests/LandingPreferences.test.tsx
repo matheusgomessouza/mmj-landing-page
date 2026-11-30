@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import Features from '@/components/Features'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { I18nProvider, I18N_STORAGE_KEYS } from '@/i18n'
@@ -62,6 +63,27 @@ describe('landing preferences', () => {
     expect(
       screen.getByRole('combobox', { name: 'Selecionar moeda' }),
     ).toHaveValue('USD')
+  })
+
+  it('replaces unproven security claims with factual consent copy', () => {
+    const { container } = render(
+      <I18nProvider>
+        <ThemeProvider>
+          <Features />
+        </ThemeProvider>
+      </I18nProvider>,
+    )
+    const copy = container.textContent ?? ''
+
+    expect(copy).not.toMatch(
+      /bank-level|256-bit|military-grade|criptografia|encryption/i,
+    )
+    expect(screen.getByText('Privacidade primeiro')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Resumos financeiros só são enviados para análise com seu consentimento explícito.',
+      ),
+    ).toBeInTheDocument()
   })
 
   it('persists a manual dark mode choice', () => {
