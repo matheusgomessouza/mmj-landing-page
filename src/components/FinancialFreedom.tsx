@@ -1,52 +1,51 @@
-import React from 'react';
+import { useI18n } from '@/i18n'
 
 export default function FinancialFreedom() {
+  const { t } = useI18n()
+
+  const items = [
+    {
+      icon: 'fas fa-piggy-bank',
+      title: t('landing.freedomSave'),
+      body: t('landing.freedomSaveBody'),
+    },
+    {
+      icon: 'fas fa-chart-pie',
+      title: t('landing.freedomSpend'),
+      body: t('landing.freedomSpendBody'),
+    },
+    {
+      icon: 'fas fa-rocket',
+      title: t('landing.freedomGrow'),
+      body: t('landing.freedomGrowBody'),
+    },
+  ]
+
   return (
-    <div className="bg-[#2D3C25] py-12">
+    <div className="bg-brand py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:text-center">
-          <h2 className="text-base text-emerald-200 font-semibold tracking-wide uppercase">
-            Financial Freedom
+          <h2 className="text-base text-brand-accent font-semibold tracking-wide uppercase">
+            {t('landing.freedomKicker')}
           </h2>
           <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
-            Achieve your money goals faster
+            {t('landing.freedomTitle')}
           </p>
         </div>
         <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="text-center">
-            <div className="flex justify-center h-12 w-12 rounded-md bg-[#91C478] text-white items-center mx-auto">
-              <i className="fas fa-piggy-bank text-xl"></i>
+          {items.map((item) => (
+            <div className="text-center" key={item.title}>
+              <div className="flex justify-center h-12 w-12 rounded-md bg-brand-accent text-on-brand-accent items-center mx-auto">
+                <i className={`${item.icon} text-xl`} aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-lg font-medium text-white">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-base text-brand-accent">{item.body}</p>
             </div>
-            <h3 className="mt-4 text-lg font-medium text-white">Save More</h3>
-            <p className="mt-2 text-base text-emerald-100">
-              Our smart algorithms help identify savings opportunities you
-              didn't know existed.
-            </p>
-          </div>
-          <div className="text-center">
-            <div className="flex justify-center h-12 w-12 rounded-md bg-[#91C478] text-white items-center mx-auto">
-              <i className="fas fa-chart-pie text-xl"></i>
-            </div>
-            <h3 className="mt-4 text-lg font-medium text-white">
-              Spend Smarter
-            </h3>
-            <p className="mt-2 text-base text-emerald-100">
-              Real-time spending insights help you make better financial
-              decisions daily.
-            </p>
-          </div>
-          <div className="text-center">
-            <div className="flex justify-center h-12 w-12 rounded-md bg-[#91C478] text-white items-center mx-auto">
-              <i className="fas fa-rocket text-xl"></i>
-            </div>
-            <h3 className="mt-4 text-lg font-medium text-white">Grow Wealth</h3>
-            <p className="mt-2 text-base text-emerald-100">
-              Personalized investment recommendations tailored to your risk
-              profile and goals.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>
-  );
+  )
 }
