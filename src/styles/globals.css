@@ -1,19 +1,71 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens semânticos da DESIGN.md §1.1b aplicados à landing.
+ * O verde de marca existente permanece como token `brand` (derivado do layout
+ * atual); superfícies e textos usam os tokens claros/escuros documentados.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #1f2937;
+  --mmj-bg-app: #f8fafc;
+  --mmj-bg-surface: #ffffff;
+  --mmj-bg-surface-raised: #ffffff;
+  --mmj-text-primary: #0f172a;
+  --mmj-text-secondary: #334155;
+  --mmj-text-muted: #94a3b8;
+  --mmj-border: #e2e8f0;
+  --mmj-accent: #2563eb;
+  --mmj-brand-surface: #2d3c25;
+  --mmj-brand-accent: #91c478;
+  --mmj-brand-deep: #33452a;
+  --mmj-brand-soft: #e8f2df;
+  --mmj-on-brand-accent: #33452a;
+}
+
+.dark {
+  --mmj-bg-app: #0b1220;
+  --mmj-bg-surface: #131f33;
+  --mmj-bg-surface-raised: #1e2c44;
+  --mmj-text-primary: #f8fafc;
+  --mmj-text-secondary: #cbd5e1;
+  --mmj-text-muted: #94a3b8;
+  --mmj-border: #334155;
+  --mmj-accent: #60a5fa;
+  --mmj-brand-surface: #1b2a18;
+  --mmj-brand-accent: #91c478;
+  --mmj-brand-deep: #aad28f;
+  --mmj-brand-soft: #162418;
+}
+
+@theme inline {
+  --color-app: var(--mmj-bg-app);
+  --color-surface: var(--mmj-bg-surface);
+  --color-surface-raised: var(--mmj-bg-surface-raised);
+  --color-primary: var(--mmj-text-primary);
+  --color-secondary: var(--mmj-text-secondary);
+  --color-muted: var(--mmj-text-muted);
+  --color-line: var(--mmj-border);
+  --color-accent: var(--mmj-accent);
+  --color-brand: var(--mmj-brand-surface);
+  --color-brand-accent: var(--mmj-brand-accent);
+  --color-brand-deep: var(--mmj-brand-deep);
+  --color-brand-soft: var(--mmj-brand-soft);
+  --color-on-brand-accent: var(--mmj-on-brand-accent);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--mmj-bg-app);
+  color: var(--mmj-text-primary);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Custom Styles */
 .gradient-bg {
-  background: linear-gradient(135deg, #91C478 0%, #5F804E 100%);
+  background: linear-gradient(
+    135deg,
+    var(--mmj-brand-accent) 0%,
+    var(--mmj-brand-deep) 100%
+  );
 }
 
 .feature-card {
@@ -50,4 +102,14 @@ body {
 
 .animate-fadeIn {
   animation: fadeIn 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
